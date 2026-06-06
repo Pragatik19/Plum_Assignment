@@ -1,0 +1,11 @@
+# Render Blueprint: one free Docker web service serving API + frontend.
+# In the Render dashboard, set the GROQ_API_KEY env var (do NOT commit it).
+services:
+  - type: web
+    name: plum-claims
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false

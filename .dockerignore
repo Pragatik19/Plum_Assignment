@@ -1,0 +1,13 @@
+# Never ship secrets, local envs, builds, or caches into the image
+**/.env
+**/.venv
+**/venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/*.db
+.git
+.gitignore
+sample_documents

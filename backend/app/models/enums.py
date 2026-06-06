@@ -1,0 +1,79 @@
+"""Enumerations shared across the claim-processing contracts."""
+
+from __future__ import annotations
+
+from enum import Enum
+
+
+class ClaimCategory(str, Enum):
+    CONSULTATION = "CONSULTATION"
+    DIAGNOSTIC = "DIAGNOSTIC"
+    PHARMACY = "PHARMACY"
+    DENTAL = "DENTAL"
+    VISION = "VISION"
+    ALTERNATIVE_MEDICINE = "ALTERNATIVE_MEDICINE"
+
+
+class DocumentType(str, Enum):
+    PRESCRIPTION = "PRESCRIPTION"
+    HOSPITAL_BILL = "HOSPITAL_BILL"
+    PHARMACY_BILL = "PHARMACY_BILL"
+    LAB_REPORT = "LAB_REPORT"
+    DIAGNOSTIC_REPORT = "DIAGNOSTIC_REPORT"
+    DENTAL_REPORT = "DENTAL_REPORT"
+    DISCHARGE_SUMMARY = "DISCHARGE_SUMMARY"
+    UNKNOWN = "UNKNOWN"
+
+
+class DocumentQuality(str, Enum):
+    GOOD = "GOOD"
+    READABLE = "READABLE"
+    POOR = "POOR"
+    UNREADABLE = "UNREADABLE"
+
+
+class Decision(str, Enum):
+    APPROVED = "APPROVED"
+    PARTIAL = "PARTIAL"
+    REJECTED = "REJECTED"
+    MANUAL_REVIEW = "MANUAL_REVIEW"
+
+
+class OutcomeType(str, Enum):
+    """Distinguishes a terminal claim *decision* from an early *document issue*
+    that halts the pipeline before any adjudication takes place."""
+
+    DECISION = "DECISION"
+    DOCUMENT_ISSUE = "DOCUMENT_ISSUE"
+
+
+class VerificationStatus(str, Enum):
+    OK = "OK"
+    WRONG_DOCUMENT = "WRONG_DOCUMENT"
+    MISSING_DOCUMENT = "MISSING_DOCUMENT"
+    UNREADABLE = "UNREADABLE"
+    PATIENT_MISMATCH = "PATIENT_MISMATCH"
+
+
+class TraceStatus(str, Enum):
+    PASS = "PASS"
+    FAIL = "FAIL"
+    HALT = "HALT"
+    DEGRADED = "DEGRADED"
+    WARN = "WARN"
+    INFO = "INFO"
+
+
+class RejectionReason(str, Enum):
+    WAITING_PERIOD = "WAITING_PERIOD"
+    PRE_AUTH_MISSING = "PRE_AUTH_MISSING"
+    PER_CLAIM_EXCEEDED = "PER_CLAIM_EXCEEDED"
+    EXCLUDED_CONDITION = "EXCLUDED_CONDITION"
+    NOT_COVERED = "NOT_COVERED"
+    SUB_LIMIT_EXCEEDED = "SUB_LIMIT_EXCEEDED"
+    OPD_ANNUAL_LIMIT_EXCEEDED = "OPD_ANNUAL_LIMIT_EXCEEDED"
+    BELOW_MINIMUM_AMOUNT = "BELOW_MINIMUM_AMOUNT"
+    SUBMISSION_DEADLINE_PASSED = "SUBMISSION_DEADLINE_PASSED"
+    POLICY_INACTIVE = "POLICY_INACTIVE"
+    MEMBER_NOT_FOUND = "MEMBER_NOT_FOUND"
+    NO_COVERED_LINE_ITEMS = "NO_COVERED_LINE_ITEMS"
